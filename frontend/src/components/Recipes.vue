@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { h, ref } from 'vue'
 
 defineProps({
   recipes: { type: Array, default: () => [] },
@@ -21,6 +21,7 @@ function parseArray(value) {
             <div class="recipe-card">
                 <h4>{{ recipe.Name }}</h4>
                 <span class="tag-text">tagged: {{ parseArray(recipe.Keywords) }}</span>
+                <h5>Total Time: {{ recipe.TotalTime }}</h5>
                 <ul>
                     <li v-for="ingredient in parseArray(recipe.RecipeIngredientParts)">
                         {{ ingredient }}
