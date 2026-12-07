@@ -19,7 +19,7 @@ def set_dataframe():
     
     print(f"Filtering dataframe for empty ingredients")
     #TODO filters too much >> handle
-    recipe_df = recipe_df.dropna(subset=['RecipeIngredientParts'])
+    # recipe_df = recipe_df.dropna(subset=['RecipeIngredientParts'])
     recipe_df = recipe_df[['AuthorName', 'TotalTime', 'Keywords', 'Name',
                             'RecipeIngredientParts', 'RecipeIngredientQuantities', 
                             'RecipeInstructions']]
@@ -30,7 +30,7 @@ def search_recipes(ingredients: list) -> pd.DataFrame:
     print(f"Searching for recipes with ingredients: {ingredients}")
     # todo handle unmatched ingredient subset vs must contain all ingredients?
     
-    matching_set = pd.Series()
+    matching_set = pd.DataFrame()
     for ingredient in ingredients:
         matching_set = pd.concat([matching_set, recipe_df[recipe_df['RecipeIngredientParts'].str
                                  .contains(ingredient, case=False)]])
@@ -54,4 +54,3 @@ def search_recipes(ingredients: list) -> pd.DataFrame:
         else:
             print(f"Returning 3 random recipes with at least two of the ingredients: {ingredients}")
             return matching_recipes.sample(n=3)
-    # TODO FIX TypeError: '<' not supported between instances of 'str' and 'int' when serializing list item 0YPE
