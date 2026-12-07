@@ -7,6 +7,10 @@ const ingredients = ref([])
 const emit = defineEmits(['search'])
 
 function addIngredient() {
+  if (ingredients.value.length >= 3) {
+    return
+  }
+
   const ingredient = ingredientInput.value.trim()
 
   if (!ingredient) {
@@ -40,11 +44,11 @@ function search() {
       <input
         v-model="ingredientInput"
         type="text"
-        placeholder="Add an ingredient"
+        :placeholder="ingredients.length >= 3 ? 'Maximum of 3 ingredients!' : 'Add an ingredient'"
+        :disabled="ingredients.length >= 3"
         @keydown="handleIngredientKeydown"
         class="ingredient-input"
       />
-      <!--TODO: MAX 3-4 INGREDIENTS-->
       <div class="ingredient-tags">
         <span
           v-for="(ingredient, index) in ingredients"

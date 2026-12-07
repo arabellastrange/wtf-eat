@@ -24,6 +24,7 @@ def set_dataframe():
                             'RecipeIngredientParts', 'RecipeIngredientQuantities', 
                             'RecipeInstructions']]
     print(f"Number of recipes found: {len(recipe_df)}")
+    print(f'head: {recipe_df.head()}')
 
 
 def search_recipes(ingredients: list) -> pd.DataFrame:
@@ -36,6 +37,7 @@ def search_recipes(ingredients: list) -> pd.DataFrame:
                                  .contains(ingredient, case=False)]])
     
     # duplicate recipes contain more of the ingredients (not ALL!)
+    print(f'head: {matching_set.head()}')
     matching_recipes = matching_set.loc[matching_set.duplicated(keep='first')]
     
     print(f"Number of matching recipes found: {len(matching_recipes)}")
